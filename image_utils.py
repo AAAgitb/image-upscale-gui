@@ -8,13 +8,8 @@ POST_ALGORITHMS = {
     "lanczos": Image.Resampling.LANCZOS,
 }
 
-# GUI label -> actual extension (None = keep the original one)
-EXTENSION_CHOICES = {
-    "keep original": None,
-    ".png": ".png",
-    ".jpg": ".jpg",
-}
-
+JPG_QUALITY = 100
+JPG_SUBSAMPLING = 0
 
 def is_supported_image(img_path):
     """True if Pillow can open the file as an image."""
@@ -53,4 +48,6 @@ def save_np_image(image_np, save_path):
     # JPEG has no alpha channel
     if save_path.lower().endswith((".jpg", ".jpeg")) and img.mode != "RGB":
         img = img.convert("RGB")
-    img.save(save_path)
+        img.save(save_path, quality=JPG_QUALITY, subsampling=JPG_SUBSAMPLING)
+    else:
+        img.save(save_path)
